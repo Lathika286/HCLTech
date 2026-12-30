@@ -16,7 +16,6 @@ public class BillingService
 
     public decimal GetDiscount(decimal subtotal, string? coupon)
     {
-
         if (coupon?.ToUpper() == "SAVE10" && subtotal >= 1000)
         {
             return subtotal * 10 / 100;
@@ -27,9 +26,8 @@ public class BillingService
 
     public decimal GetTotal(decimal subtotal, decimal discount)
     {
-        decimal taxable = subtotal - discount;
-        decimal gst = taxable * 0.18m;
+        decimal gst = (subtotal - discount) * 0.18m;
 
-        return taxable + gst;
+        return subtotal - discount + gst;
     }
 }
