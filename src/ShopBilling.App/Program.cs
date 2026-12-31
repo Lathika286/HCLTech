@@ -1,5 +1,4 @@
-﻿
-using ShopBilling.Core;
+﻿using ShopBilling.Core;
 
 BillingService billing = new BillingService();
 
